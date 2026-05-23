@@ -5,11 +5,16 @@ module Customer
     set_current_tenant_through_filter
 
     before_action :require_login
+    before_action :authorize_role!
     before_action :set_tenant_from_user
 
     helper_method :current_tenant
 
     private
+
+    def authorize_role!
+      head :forbidden unless current_user.customer?
+    end
 
     def set_tenant_from_user
       tenant = current_user.primary_tenant

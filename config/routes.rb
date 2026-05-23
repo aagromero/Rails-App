@@ -16,5 +16,6 @@ Rails.application.routes.draw do
 
   draw(:admin)
   draw(:customer)
+  draw(:driver)
   draw(:authentication)
 end

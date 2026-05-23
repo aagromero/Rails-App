@@ -5,12 +5,12 @@ module Admin
     layout "admin"
 
     before_action :require_login
-    before_action :require_admin_scope
+    before_action :authorize_role!
 
     private
 
-    def require_admin_scope
-      redirect_to root_path unless current_user.admin?
+    def authorize_role!
+      head :forbidden unless current_user.admin?
     end
   end
 end

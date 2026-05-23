@@ -24,7 +24,7 @@ class Core::User < ApplicationRecord
 
   attribute :scope, :integer, default: 0
 
-  enum :scope, { admin: 0, customer: 1 }
+  enum :scope, { admin: 0, customer: 1, driver: 2 }
 
   has_many :tenant_users, class_name: "Core::TenantUser", dependent: :destroy
   has_many :tenants, through: :tenant_users, source: :tenant

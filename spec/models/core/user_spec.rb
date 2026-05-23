@@ -70,9 +70,20 @@ RSpec.describe Core::User, type: :model do
     end
   end
 
-  describe "scopes enum" do
-    it "defines admin and customer values" do
-      expect(Core::User.scopes).to include("admin" => 0, "customer" => 1)
+  describe "scope enum" do
+    it "defines :admin, :customer, :driver" do
+      expect(Core::User.scopes.keys).to eq(%w[admin customer driver])
+    end
+
+    it "maps driver to integer 2" do
+      expect(Core::User.scopes["driver"]).to eq(2)
+    end
+
+    it "responds to driver? predicate" do
+      user = build_stubbed(:core_user, scope: :driver)
+      expect(user.driver?).to be(true)
+      expect(user.admin?).to be(false)
+      expect(user.customer?).to be(false)
     end
   end
 

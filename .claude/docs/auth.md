@@ -19,7 +19,7 @@ Sorcery core (`gem 'sorcery', '0.18.0'`) — **not** Devise.
 ```ruby
 class Core::User < ApplicationRecord
   authenticates_with_sorcery!
-  enum :scope, { admin: 0, customer: 1 }
+  enum :scope, { admin: 0, customer: 1, driver: 2 }
 end
 ```
 
@@ -47,7 +47,11 @@ POST /authentication/session
 
 ```ruby
 def after_login_path(user)
-  user.admin? ? admin_dashboard_index_path : customer_dashboard_index_path
+  case user.scope.to_sym
+  when :admin    then admin_dashboard_index_path
+  when :customer then customer_dashboard_index_path
+  when :driver   then driver_dashboard_index_path
+  end
 end
 ```
 
@@ -55,8 +59,10 @@ end
 
 | Guard | Where | What it does |
 |-------|-------|--------------|
-| `require_login` | `Admin::BaseController`, `Customer::BaseController` | Sorcery built-in — redirects to login |
-| `require_admin_scope` | `Admin::BaseController` | Custom — redirects to `root_path` unless `current_user.admin?` |
+| `require_login` | `Admin::BaseController`, `Customer::BaseController`, `Driver::BaseController` | Sorcery built-in — redirects to login |
+| `authorize_role!` | `Admin::BaseController` | `head :forbidden` unless `current_user.admin?` |
+| `authorize_role!` | `Customer::BaseController` | `head :forbidden` unless `current_user.customer?` |
+| `authorize_role!` | `Driver::BaseController` | `head :forbidden` unless `current_user.driver?` |
 
 ## Where require_login is skipped
 
@@ -73,13 +79,17 @@ This is necessary so unauthenticated users can access the login page and submit 
 ### Controller specs
 
 ```ruby
-let(:user) { instance_double('Core::User', id: 1, admin?: true) }
+let(:user) { instance_double('Core::User', id: 1, admin?: true, customer?: false, driver?: false) }
 before { allow(controller).to receive(:current_user).and_return(user) }
 ```
 
 ### System specs
 
-Use Sorcery's `sign_in` helper (or equivalent) if available; otherwise simulate the login form.
+Use the `sign_in` helper defined in `spec/support/authentication.rb`:
+
+```ruby
+sign_in user  # uses login form with factory default password "password"
+```
 
 ## Pending
 

@@ -27,6 +27,16 @@ FactoryBot.define do
     last_name { "Doe" }
     scope { :customer }
 
+    trait :admin do
+      scope { :admin }
+    end
+    trait :customer do
+      scope { :customer }
+    end
+    trait :driver do
+      scope { :driver }
+    end
+
     trait :with_tenant do
       transient do
         tenant { association(:core_tenant) }
