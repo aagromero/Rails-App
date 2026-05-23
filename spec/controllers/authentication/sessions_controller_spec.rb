@@ -1,8 +1,8 @@
 require "rails_helper"
 
 RSpec.describe Authentication::SessionsController, type: :controller do
-  let(:user) { instance_double("Core::User", id: 1, admin?: false, customer?: true, primary_tenant: tenant) }
   let(:tenant) { instance_double("Core::Tenant", id: 1) }
+  let(:user) { instance_double("Core::User", id: 1, admin?: false, customer?: true, driver?: false, scope: "customer", primary_tenant: tenant) }
 
   describe "GET #new" do
     it "returns 200" do
@@ -45,10 +45,38 @@ RSpec.describe Authentication::SessionsController, type: :controller do
         post :create, params: params
       end
 
-      it "redirects to root" do
+      it "redirects to customer dashboard" do
         allow(controller).to receive(:auto_login)
         post :create, params: params
         expect(response).to redirect_to(customer_dashboard_index_path)
+      end
+
+      context "when user has admin scope" do
+        let(:admin_user) { instance_double("Core::User", id: 2, admin?: true, customer?: false, driver?: false, scope: "admin", primary_tenant: nil) }
+
+        before do
+          allow(service).to receive(:call).and_return(admin_user)
+          allow(controller).to receive(:auto_login)
+        end
+
+        it "redirects to admin dashboard" do
+          post :create, params: params
+          expect(response).to redirect_to(admin_dashboard_index_path)
+        end
+      end
+
+      context "when user has driver scope" do
+        let(:driver_user) { instance_double("Core::User", id: 3, admin?: false, customer?: false, driver?: true, scope: "driver", primary_tenant: nil) }
+
+        before do
+          allow(service).to receive(:call).and_return(driver_user)
+          allow(controller).to receive(:auto_login)
+        end
+
+        it "redirects to driver dashboard" do
+          post :create, params: params
+          expect(response).to redirect_to(driver_dashboard_index_path)
+        end
       end
     end
 

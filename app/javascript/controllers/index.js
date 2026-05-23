@@ -4,35 +4,32 @@
 
 import { application } from "./application"
 
-import AutoSubmitController from "./shared/auto_submit_controller"
-application.register("auto-submit", AutoSubmitController)
-
-import DatatableController from "./shared/datatable_controller"
-application.register("datatable", DatatableController)
-
-import FormSubmitController from "./shared/form_submit_controller"
-application.register("form-submit", FormSubmitController)
-
 import HelloController from "./hello_controller"
 application.register("hello", HelloController)
 
-import ModalController from "./shared/modal_controller"
-application.register("modal", ModalController)
+import Shared__AutoSubmitController from "./shared/auto_submit_controller"
+application.register("shared--auto-submit", Shared__AutoSubmitController)
 
-import PasswordVisibilityController from "./shared/password_visibility_controller"
-application.register("password-visibility", PasswordVisibilityController)
+import Shared__DatatableController from "./shared/datatable_controller"
+application.register("shared--datatable", Shared__DatatableController)
 
-import ThemeController from "./shared/theme_controller"
-application.register("theme", ThemeController)
+import Shared__FormSubmitController from "./shared/form_submit_controller"
+application.register("shared--form-submit", Shared__FormSubmitController)
 
-import ToastController from "./shared/toast_controller"
-application.register("toast", ToastController)
+import Shared__ModalController from "./shared/modal_controller"
+application.register("shared--modal", Shared__ModalController)
 
-import UserMenuController from "./shared/user_menu_controller"
-application.register("user-menu", UserMenuController)
+import Shared__PasswordVisibilityController from "./shared/password_visibility_controller"
+application.register("shared--password-visibility", Shared__PasswordVisibilityController)
 
-import WhatsappSignupController from "./integrations/whatsapp_signup_controller"
-application.register("whatsapp-signup", WhatsappSignupController)
+import Shared__ThemeController from "./shared/theme_controller"
+application.register("shared--theme", Shared__ThemeController)
+
+import Shared__ToastController from "./shared/toast_controller"
+application.register("shared--toast", Shared__ToastController)
+
+import Shared__UserMenuController from "./shared/user_menu_controller"
+application.register("shared--user-menu", Shared__UserMenuController)
 
 import SlugGeneratorController from "./slug_generator_controller"
 application.register("slug-generator", SlugGeneratorController)

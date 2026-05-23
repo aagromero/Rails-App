@@ -30,8 +30,6 @@ class Core::Tenant < ApplicationRecord
   enum :status,   { active: 0, inactive: 1 }
   enum :tier,     { starter: 0, pro: 1, enterprise: 2 }, default: :starter
 
-  has_many :whatsapp_channels, class_name: "Tenant::WhatsappChannel", dependent: :destroy
-
   has_many :tenant_users, class_name: "Core::TenantUser", dependent: :destroy
   has_many :users, through: :tenant_users, source: :user
 

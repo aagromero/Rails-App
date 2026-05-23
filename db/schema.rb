@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_17_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_23_165918) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -189,26 +189,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_17_120000) do
     t.index ["scheduled_at"], name: "index_good_jobs_on_scheduled_at", where: "(finished_at IS NULL)"
   end
 
-  create_table "tenant_whatsapp_channels", force: :cascade do |t|
-    t.text "access_token"
-    t.datetime "connected_at"
-    t.datetime "created_at", null: false
-    t.datetime "disconnected_at"
-    t.string "phone_number", null: false
-    t.string "phone_number_id", null: false
-    t.integer "status", default: 0, null: false
-    t.bigint "tenant_id", null: false
-    t.datetime "updated_at", null: false
-    t.string "waba_id", null: false
-    t.index ["status"], name: "index_tenant_whatsapp_channels_on_status"
-    t.index ["tenant_id", "phone_number_id"], name: "idx_on_tenant_id_phone_number_id_9ecb9db572", unique: true
-    t.index ["tenant_id", "waba_id"], name: "index_tenant_whatsapp_channels_on_tenant_id_and_waba_id", unique: true
-    t.index ["tenant_id"], name: "index_tenant_whatsapp_channels_on_tenant_id"
-  end
-
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "core_tenant_users", "core_tenants", column: "tenant_id"
   add_foreign_key "core_tenant_users", "core_users", column: "user_id"
-  add_foreign_key "tenant_whatsapp_channels", "core_tenants", column: "tenant_id"
 end

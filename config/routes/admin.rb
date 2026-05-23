@@ -6,8 +6,6 @@ Rails.application.routes.draw do
 
     resources :dashboard, only: :index
     resources :users
-    resources :tenants do
-      resources :channels, only: [ :create, :destroy ]
-    end
+    resources :tenants
   end
 end

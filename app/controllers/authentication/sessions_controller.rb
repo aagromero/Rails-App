@@ -28,7 +28,11 @@ module Authentication
     private
 
     def after_login_path(user)
-      user.admin? ? admin_dashboard_index_path : customer_dashboard_index_path
+      case user.scope.to_sym
+      when :admin    then admin_dashboard_index_path
+      when :customer then customer_dashboard_index_path
+      when :driver   then driver_dashboard_index_path
+      end
     end
 
     def session_params

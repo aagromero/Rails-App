@@ -33,23 +33,13 @@ RSpec.describe Admin::TenantsController, type: :controller do
   end
 
   describe "GET #show" do
-    let(:tenant)         { instance_double("Core::Tenant", id: 5) }
-    let(:channels_assoc) { instance_double("ActiveRecord::Associations::CollectionProxy") }
-    let(:relation)       { instance_double("ActiveRecord::Relation") }
+    let(:tenant) { instance_double("Core::Tenant", id: 5) }
 
     before do
       allow(Core::Tenant).to receive(:find).with("5").and_return(tenant)
-      allow(tenant).to receive(:whatsapp_channels).and_return(channels_assoc)
-      allow(channels_assoc).to receive(:order).with(connected_at: :desc).and_return(relation)
     end
 
     it "returns 200" do
-      get :show, params: { id: "5" }
-      expect(response).to have_http_status(:ok)
-    end
-
-    it "assigns the ordered channels relation without calling .first" do
-      expect(relation).not_to receive(:first)
       get :show, params: { id: "5" }
       expect(response).to have_http_status(:ok)
     end

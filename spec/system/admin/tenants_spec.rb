@@ -102,7 +102,7 @@ RSpec.describe "Admin::Tenants", type: :system do
     expect(page).not_to have_text("other")
   end
 
-  scenario "admin sees show page with user list + WhatsApp disconnected" do
+  scenario "admin sees show page with user list" do
     tenant = create(:core_tenant, name: "Showable", slug: "showable")
     user   = create(:core_user, email: "owner@showable.com", scope: :customer)
     create(:core_tenant_user, tenant: tenant, user: user, role: :owner)
@@ -111,6 +111,5 @@ RSpec.describe "Admin::Tenants", type: :system do
 
     expect(page).to have_text("Showable")
     expect(page).to have_text("owner@showable.com")
-    expect(page).to have_text("Desconectado")
   end
 end

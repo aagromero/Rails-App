@@ -11,7 +11,6 @@ module Admin
     end
 
     def show
-      @channel = @tenant.whatsapp_channels.order(connected_at: :desc)
     end
 
     def new
